@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+<h1>Reserva</h1>
+<form action="procesa.php" onsubmit="return validaFormulario()" >
+<label for="nombreapellidos">Nombre y Apellidos: </label>
+<input type="text" name="nombreapellidos" id="nombreapellidos">
+<br>
+<label for="alojamiento">Dias de alojamiento: </label>
+<input type="number" name="alojamiento" id="alojamiento">
+<br>
+<label for="fumador">Fumador: </label>
+<input type="checkbox" name="fumador" id="fumador">
+<br>
+<label for="fecha">FEcha de Alojamiento: </label>
+<input type="date" name="fecha" id="fecha">
+<br>
+<input type="submit" value="Enviar">
+
+</form>
+
+<script>
+    function validaFormulario(){
+let nombreapellidosValidar = document.getElementById("nombreapellidos").value;
+let alojamiento = document.getElementById("alojamiento").value;
+let fumador = document.getElementById("fumador").checked;
+let fecha =document.getElementById("fecha").value;
+let hoy = new Date();
+alert
+if (nombreapellidosValidar.length<10){
+    alert("El campo no puede tener menos de 10 caracteres");
+    return false;
+}
+if (alojamiento<3){
+    alert("No puedes alojarte menos de 3 días");
+    return false;
+
+}
+if(fumador == true){
+    alert("No se aceptan fumadores en este hotel");
+    return false;
+}
+alert("Todo correcto");
+return true;
+}
+</script>
+</body>
+</html>

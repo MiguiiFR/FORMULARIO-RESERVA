@@ -4,21 +4,30 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
+    <style>
+        .aviso{color: red;
+        font-size: .5em;}
+
+    </style>
 </head>
 <body>
 <h1>Reserva</h1>
 <form action="procesa.php" onsubmit="return validaFormulario()" >
 <label for="nombreapellidos">Nombre y Apellidos: </label>
 <input type="text" name="nombreapellidos" id="nombreapellidos">
+<p id="aviso-nombreapellidos" class="aviso"></p>
 <br>
 <label for="alojamiento">Dias de alojamiento: </label>
 <input type="number" name="alojamiento" id="alojamiento">
+<p id="aviso-alojamiento" class="aviso"></p>
 <br>
 <label for="fumador">Fumador: </label>
 <input type="checkbox" name="fumador" id="fumador">
+<p id="aviso-fumador" class="aviso"></p>
 <br>
 <label for="fecha">FEcha de Alojamiento: </label>
 <input type="date" name="fecha" id="fecha">
+<p id="aviso-fecha" class="aviso"></p>
 <br>
 <input type="submit" value="Enviar">
 
@@ -26,24 +35,39 @@
 
 <script>
     function validaFormulario(){
+        document.getElementById("aviso-nombreapellidos").innerHTML = ""
+        document.getElementById("aviso-alojamiento").innerHTML = ""
+        document.getElementById("aviso-fumador").innerHTML = ""
+        document.getElementById("aviso-fecha").innerHTML = ""
 let nombreapellidosValidar = document.getElementById("nombreapellidos").value;
 let alojamiento = document.getElementById("alojamiento").value;
 let fumador = document.getElementById("fumador").checked;
 let fecha =document.getElementById("fecha").value;
-let hoy = new Date();
 alert
 if (nombreapellidosValidar.length<10){
-    alert("El campo no puede tener menos de 10 caracteres");
+    document.getElementById("aviso-nombreapellidos").innerHTML = 
+    "El campo no puede tener menos de 10 caracteres"
+     document.getElementById("aviso-nombreapellidos").focus
     return false;
 }
 if (alojamiento<3){
-    alert("No puedes alojarte menos de 3 días");
+    document.getElementById("aviso-alojamiento").innerHTML = 
+    "No puedes quedarte menos de 3 días en este hotel"
+     document.getElementById("aviso-alojamiento").focus;
     return false;
 
 }
 if(fumador == true){
-    alert("No se aceptan fumadores en este hotel");
+    document.getElementById("aviso-fumador").innerHTML = 
+    "No puedes fumar en este hotel"
+     document.getElementById("aviso-fumador").focus;
     return false;
+}
+let hoy = new Date();
+let fechaLlegada = new Date(fecha);
+if (fechaLlegada<hoy){
+    document.getElementById("aviso-fecha").innerHTML = "Fecha errónea, no puede ser menos que " + fecha
+return false;
 }
 alert("Todo correcto");
 return true;
